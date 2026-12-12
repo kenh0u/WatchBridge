@@ -79,11 +79,17 @@
               bunNix = importBunLock { inherit pkgs src; };
             };
             cargoRoot = "src-tauri";
-            cargoLock.lockFile = src + "/${final.cargoRoot}/Cargo.lock";
+            cargoLock = {
+              lockFile = src + "/${final.cargoRoot}/Cargo.lock";
+              outputHashes = {
+                "apple-codesign-0.1.0" = "sha256-ZLG/mMvXvDycDlqcd2bMjDEHtw4IiBMZVYNmYVDDdMU=";
+              };
+            };
             buildAndTestSubdir = final.cargoRoot;
 
             dontUseBunBuild = true;
             dontUseBunCheck = true;
+            SSL_CERT_FILE = "${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt";
 
             nativeBuildInputs =
               with pkgs;
@@ -101,6 +107,7 @@
               with pkgs;
               [
                 glib-networking
+                libayatana-appindicator
                 openssl
                 webkitgtk_4_1
               ]
